@@ -1,0 +1,21 @@
+{
+  "dashboard": {
+    "title": "SFW-TCM 中医认知引擎",
+    "panels": [
+      {"id":1,"title":"配伍守恒度","type":"gauge","targets":[{"expr":"tcm_conservation_score"}],"thresholds":{"steps":[{"value":0.75,"color":"red"},{"value":0.9,"color":"yellow"},{"value":1.0,"color":"green"}]}},
+      {"id":2,"title":"辨证请求 QPS","type":"graph","targets":[{"expr":"rate(tcm_requests_total[1m])"}],"yAxes":[{"label":"req/s"}]},
+      {"id":3,"title":"P95 延迟","type":"graph","targets":[{"expr":"histogram_quantile(0.95, tcm_request_duration_seconds)"}],"yAxes":[{"label":"秒"}]},
+      {"id":4,"title":"候选药数分布","type":"histogram","targets":[{"expr":"tcm_candidate_herbs_count"}]},
+      {"id":5,"title":"配伍禁忌命中率","type":"graph","targets":[{"expr":"rate(tcm_incompatibility_total[1m])"}],"yAxes":[{"label":"次/秒"}]},
+      {"id":6,"title":"方剂推荐分布","type":"pie","targets":[{"expr":"tcm_formula_recommend_total"}]},
+      {"id":7,"title":"证候证素分布","type":"bar","targets":[{"expr":"tcm_syndrome_dim_active"}]},
+      {"id":8,"title":"病案累计","type":"stat","targets":[{"expr":"tcm_cases_total"}],"thresholds":{"steps":[{"value":0,"color":"blue"}]}}
+    ],
+    "rows": [
+      {"title":"认知层","panels":[1,7]},
+      {"title":"服务层","panels":[2,3,4]},
+      {"title":"安全层","panels":[5,6]},
+      {"title":"系统层","panels":[8]}
+    ]
+  }
+}

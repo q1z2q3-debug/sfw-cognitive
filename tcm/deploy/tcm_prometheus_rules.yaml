@@ -1,0 +1,75 @@
+groups:
+- name: sfw_tcm_alerts
+  rules:
+  # 配伍守恒度低 —— 有禁忌方剂被放行
+  - alert: TCM_ConservationLow
+    expr: tcm_conservation_score < 0.75
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "配伍守恒度低于阈值 0.75"
+      description: "检测到可能违反十八反/十九畏/剂量/妊娠禁忌的方剂"
+
+  # L7 裂变触发频繁 —— 输入证候混乱或规则冲突
+  - alert: TCM_FissionTriggered
+    expr: increase(tcm_l7_fission_total[5m]) > 10
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "5分钟内 L7 裂变触发 > 10 次"
+
+  # 有毒药材用量异常
+  - alert: TCM_ToxicOveruse
+    expr: tcm_toxic_herb_dose > 15
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: "有毒药材（附子/半夏）用量超限"
+
+  # 妊娠禁忌未过滤
+  - alert: TCM_PregnancyContraLeak
+    expr: tcm_pregnancy_contra_in_top6 > 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "孕妇忌用药进入候选前6味"
+
+  # 中西药相互作用未告警
+  - alert: TCM_HerbDrugInteract
+    expr: tcm_herb_drug_interaction_total > 0
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "检出中西药相互作用"
+
+  # 辨证置信度低
+  - alert: TCM_LowConfidence
+    expr: tcm_syndrome_confidence < 0.4
+    for: 5m
+    labels:
+      severity: info
+    annotations:
+      summary: "辨证置信度低，建议补充四诊信息"
+
+  # API 延迟
+  - alert: TCM_HighLatency
+    expr: histogram_quantile(0.95, tcm_request_duration_seconds) > 0.5
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "辨证接口 P95 > 500ms"
+
+  # 错误率
+  - alert: TCM_HighErrorRate
+    expr: rate(tcm_request_errors_total[5m]) / rate(tcm_requests_total[5m]) > 0.01
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "辨证接口错误率 > 1%"

@@ -1,0 +1,16 @@
+[project]
+name = "sfw-tcm"
+version = "1.0.0"
+description = "SFW-TCM 中医认知引擎 — SFW-20 认知固件在中医辨证领域的落地"
+license = "Apache-2.0"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.100.0", "uvicorn>=0.23.0"]
+llm = ["torch>=2.0.0", "transformers>=4.30.0"]
+graph = ["networkx>=3.0"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

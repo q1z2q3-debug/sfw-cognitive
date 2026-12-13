@@ -1,0 +1,28 @@
+.PHONY: verify test demo serve lint clean
+
+verify:
+	python3 verify_sfw_tcm.py
+
+test:
+	python3 -m pytest tests/ -v
+
+demo:
+	python3 examples/tcm_demo.py
+
+serve:
+	uvicorn sfw_tcm.api:build_app --reload --port 8080
+
+lint:
+	python3 -m py_compile sfw_tcm/engine.py sfw_tcm/api.py
+
+clean:
+	rm -f *.db tcm_cases.db
+	find . -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true
+
+# 扩展: 下载本草典 herbs.json (需网络)
+fetch-bencao:
+	curl -sL "https://raw.githubusercontent.com/hanxi/yaowang/main/herbs.json" -o herbs_bencao.json || echo "需手动下载"
+
+# 扩展: 种子库 50 → 365
+expand:
+	@echo "将 herbs_bencao.json 合并入 sfw_tcm/engine.py HERBS"
