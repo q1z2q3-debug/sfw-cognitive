@@ -1,0 +1,27 @@
+{
+  "vault": "./.secrets",
+  "credential_map": {
+    "github_token": "GITHUB_TOKEN",
+    "pypi_token": "TWINE_PASSWORD",
+    "twine_username": "TWINE_USERNAME",
+    "zenodo_token": "ZENODO_TOKEN"
+  },
+  "github": {
+    "repo": "q1z2q3-debug/sfw-cognitive",
+    "branch": "sfw-tcm-v1",
+    "target_dir": "toolkit",
+    "source_dir": "/data/workspace/sfw_toolkit"
+  },
+  "pypi": {
+    "name": "sfw-tcm-cognitive-engine",
+    "version": "1.0.0",
+    "dist_dir": "/data/workspace/sfw_tcm_publish_kit/dist",
+    "upload_url": "https://upload.pypi.org/legacy/"
+  },
+  "zenodo": {
+    "api_base": "https://zenodo.org",
+    "archive": "/data/workspace/sfw_tcm_publish_kit/SFW_TCM_Cognitive_Engine_v1.zip",
+    "title": "SFW-TCM Cognitive Engine v1.0: Ternary Syndrome Differentiation with Compatibility Conservation",
+    "license": "Apache-2.0"
+  }
+}
